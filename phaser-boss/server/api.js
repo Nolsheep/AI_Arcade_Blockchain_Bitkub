@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { isAddress } from 'ethers';
 import { createChain } from './chain.js';
+import { createPersist } from './persist.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');           // โฟลเดอร์ gamehack
@@ -31,6 +32,8 @@ function readEnvFile() {
 const ENV = readEnvFile();
 
 const chain = createChain(ENV);
+const persist = createPersist(ENV, DATA, ['boss_stats.json', 'players.json', 'results.jsonl']);
+await persist.hydrate();            // เซิร์ฟเวอร์ใหม่ + ดิสก์ว่าง → ดึงข้อมูลจาก Supabase ก่อนรับคำขอ
 /** LV บอสขึ้นจริงตามจำนวนแมตช์ทั้งหมด (ทุก 5 แมตช์ = 1 LV สูงสุด 20) */
 const EXP_PER_LV = 60;                                              // EXP = จำนวนท่าที่บอสเรียนรู้จากผู้เล่นทุกคน (1 ท่า = 1 EXP)
 const levelOf = st => Math.min(20, Math.floor((st.version || 0) / EXP_PER_LV));
@@ -48,7 +51,7 @@ setTimeout(async () => {
 
 const PLAYERS_PATH = path.join(DATA, 'players.json');
 const loadPlayers = () => { try { return JSON.parse(fs.readFileSync(PLAYERS_PATH, 'utf8')); } catch { return {}; } };
-const savePlayers = o => { fs.mkdirSync(DATA, { recursive: true }); const t = PLAYERS_PATH + '.tmp'; fs.writeFileSync(t, JSON.stringify(o)); fs.renameSync(t, PLAYERS_PATH); };
+const savePlayers = o => { fs.mkdirSync(DATA, { recursive: true }); const t = PLAYERS_PATH + '.tmp'; fs.writeFileSync(t, JSON.stringify(o)); fs.renameSync(t, PLAYERS_PATH); persist.touch('players.json'); };
 const pkey = n => String(n || '').trim().toLowerCase().slice(0, 24);
 const emptyProfile = () => ({ matches: 0, freq: Object.fromEntries(MOVES.map(m => [m, 0])), trans: Object.fromEntries(MOVES.map(p => [p, Object.fromEntries(MOVES.map(m => [m, 0]))])), trans2: {} });
 /** บอสจดจำผู้เล่นรายชื่อ: เรียนรู้จากทุกแมตช์ที่ใช้ชื่อนี้ (ไม่เก็บข้อมูลอื่น) */
@@ -73,7 +76,7 @@ function saveStats(s) {
   fs.mkdirSync(DATA, { recursive: true });
   const tmp = STATS_PATH + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(s));
-  fs.renameSync(tmp, STATS_PATH);
+  fs.renameSync(tmp, STATS_PATH); persist.touch('boss_stats.json');
 }
 const pct = c => { const t = Object.values(c).reduce((a, b) => a + b, 0) || 1; return Object.fromEntries(Object.entries(c).map(([m, n]) => [TH[m], Math.round(100 * n / t)])); };
 
@@ -93,7 +96,7 @@ async function record(req) {
   const rec = { t: Date.now(), player: String(req.player || '').slice(0, 24), won: !!req.won,
     score: Number(req.score) || 0, rounds: Number(req.rounds) || 0, bossVersion: s.version };
   rec.digest = '0x' + crypto.createHash('sha256').update(JSON.stringify(rec)).digest('hex');
-  fs.appendFileSync(RESULTS_PATH, JSON.stringify(rec) + '\n');
+  fs.appendFileSync(RESULTS_PATH, JSON.stringify(rec) + '\n'); persist.touch('results.jsonl');
   const all = bestPerPlayer();
   const rank = 1 + all.findIndex(r => r.t === rec.t || String(r.player).trim().toLowerCase() === rec.player.trim().toLowerCase());
   // เขียนผลลงเชน (ส่งธุรกรรมแล้วคืน hash ทันที; ถ้าล้มเหลวเกมยังเล่นต่อได้)
