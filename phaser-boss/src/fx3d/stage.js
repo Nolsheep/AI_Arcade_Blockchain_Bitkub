@@ -29,6 +29,8 @@ export class Stage3D {
     document.body.prepend(this.canvas);
     this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // เครื่องที่ใช้ WebGL แบบซอฟต์แวร์ (ไม่มี GPU จริง) → เริ่มที่คุณภาพต่ำทันที (setQuality เรียกหลังสร้างฉากเสร็จ)
+    try { const gl = this.renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); this.softGL = !!ext && /swiftshader|llvmpipe|software|basic render/i.test(String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL))); } catch { this.softGL = false; }
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.05;
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x0a0420); this.scene.fog = new THREE.FogExp2(0x1a0838, 0.012);
@@ -66,6 +68,7 @@ export class Stage3D {
     this.buildWorld();
     this.onResize = () => this.layout();
     addEventListener('resize', this.onResize);
+    if (this.softGL) this.setQuality('low');
   }
 
   // ---------- โลก ----------
@@ -302,9 +305,9 @@ export class Stage3D {
 
   /** เครื่องช้า: ลดคุณภาพก่อน ถ้ายังช้าให้เรียก onSlow (Fight.js จะปิด 3D รอบถัดไป) */
   guardFps(dt) {
-    this.frames.push(dt); if (this.frames.length < 90) return;
+    this.frames.push(dt); if (this.frames.length < 45) return;
     const avg = this.frames.reduce((a, b) => a + b, 0) / this.frames.length; this.frames = [];
-    if (avg > .042) { this.badStreak++; if (this.quality === 'high') this.setQuality('low'); else if (this.badStreak >= 3) this.onSlow?.(); } else this.badStreak = 0;
+    if (avg > .030) { this.badStreak++; if (this.quality === 'high') this.setQuality('low'); else if (this.badStreak >= 3) this.onSlow?.(); } else this.badStreak = 0;
   }
 
   updateFight(dt) {
