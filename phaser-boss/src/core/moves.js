@@ -21,8 +21,6 @@ export function resolve(p, b) {
       : { pd: DMG[b] / 2, bd: DMG[p] / 2, text: 'ปะทะกันกลางอากาศ! เจ็บทั้งคู่', winner: 'clash' };
   }
   if (BEATS[p].includes(b)) {
-$0
-
     return { pd: 0, bd: p === 'GUARD' ? GUARD_COUNTER : DMG[p], winner: 'player',
       text: p === 'GUARD' ? 'การ์ดสวย! สวนกลับ' : `${TH[p]} ชนะ ${TH[b]}!` };
   }
