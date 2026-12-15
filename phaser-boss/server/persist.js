@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export function createPersist(ENV, dataDir, files) {
-  const url = (process.env.SUPABASE_URL || ENV['supabase_url'] || '').replace(/\/$/, '');
-  const key = process.env.SUPABASE_SERVICE_KEY || ENV['supabase_service_key'] || '';
+  const url = String(process.env.SUPABASE_URL || ENV['supabase_url'] || '').trim().replace(/\/$/, '');
+  const key = String(process.env.SUPABASE_SERVICE_KEY || ENV['supabase_service_key'] || '').trim();
   const enabled = !!(url && key);
   const headers = { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
   const timers = new Map();

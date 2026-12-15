@@ -11,25 +11,27 @@ const CHAIN_LOG = path.join(DATA, 'chain.jsonl');
 
 export function createChain(ENV) {
   // KUB_NETWORK=mainnet (chain 96) หรือ testnet (25925, ค่าเริ่มต้น) — ส่งเป็น legacy tx พร้อม gasPrice จากเชนเสมอ (KUB ไม่มี EIP-1559)
-  const main = String(process.env.KUB_NETWORK || ENV['kub_network'] || '').toLowerCase() === 'mainnet';
+  const main = String(process.env.KUB_NETWORK || ENV['kub_network'] || '').trim().toLowerCase() === 'mainnet';
   const rpc = process.env.KUB_RPC || (main ? 'https://rpc.bitkubchain.io' : 'https://rpc-testnet.bitkubchain.io');
   const explorer = process.env.KUB_EXPLORER || (main ? 'https://www.kubscan.com' : 'https://testnet.kubscan.com');
   const chainId = main ? 96 : 25925;
-  const key = process.env.KUB_PRIVATE_KEY || ENV['kub_private_key'] || '';
-  const address = process.env.KUB_RESULT_ADDRESS || ENV['kub_result_address'] || '';
+  const key = String(process.env.KUB_PRIVATE_KEY || ENV['kub_private_key'] || '').trim();   // ตัด \n/ช่องว่างที่ติดมาตอนวางค่าใน dashboard
+  const address = String(process.env.KUB_RESULT_ADDRESS || ENV['kub_result_address'] || '').trim();
   let artifact = null;
   try { artifact = JSON.parse(fs.readFileSync(path.join(HERE, 'BossMindChain.json'), 'utf8')); } catch { /* ยังไม่ได้คอมไพล์ */ }
 
-  const poolAddr = process.env.BOUNTY_POOL_ADDRESS || ENV['bounty_pool_address'] || '';
+  const poolAddr = String(process.env.BOUNTY_POOL_ADDRESS || ENV['bounty_pool_address'] || '').trim();
   let poolArt = null;
   try { poolArt = JSON.parse(fs.readFileSync(path.join(HERE, 'BountyPool.json'), 'utf8')); } catch { /* ยังไม่ได้คอมไพล์ */ }
   const BOUNTY_UNITS = 10000n;   // 0.01 USDT (6 decimals) ต่อแมตช์
 
-  const enabled = !!(key && address && artifact && ethers.isAddress(address));
+  const keyOk = /^(0x)?[0-9a-fA-F]{64}$/.test(key);
+  if (key && !keyOk) console.error('KUB_PRIVATE_KEY รูปแบบไม่ถูกต้อง (ต้องเป็นเลขฐานสิบหก 64 ตัว) → ปิดโหมดเชน เกมยังเล่นได้');
+  const enabled = !!(key && keyOk && address && artifact && ethers.isAddress(address));
   let contract = null, wallet = null, provider = null;
   if (enabled) {
     provider = new ethers.JsonRpcProvider(rpc, { chainId, name: main ? 'kub-mainnet' : 'kub-testnet' }, { staticNetwork: true });
-    wallet = new ethers.NonceManager(new ethers.Wallet(key, provider));
+    wallet = new ethers.NonceManager(new ethers.Wallet(key.startsWith('0x') ? key : '0x' + key, provider));
     contract = new ethers.Contract(address, artifact.abi, wallet);
   }
   const pool = enabled && poolArt && ethers.isAddress(poolAddr) ? new ethers.Contract(poolAddr, poolArt.abi, wallet) : null;
