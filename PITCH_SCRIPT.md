@@ -1,26 +1,31 @@
-# Boss Mind — สคริปต์พิชชิ่ง (ประมาณ 4 นาที ตามสไลด์ 14 หน้า)
+# Boss Mind — Pitch script (English, ~3 min, 12 slides) + Q&A
 
-**ก่อนขึ้นเวที:** เปิดเกม (https://boss-mind.onrender.com) และ KubScan ค้างไว้, กระเป๋า KUB Wallet มี KUB, มือถือฮอตสปอตสำรอง, วิดีโอสำรองพร้อม
+Before stage: open the game (wake Render) and KubScan, wallet has KUB, backup video ready. If the demo is slow: "Waiting for real blocks on KUB Mainnet."
 
-1. **ปก (0:00-0:10)** "สวัสดีครับ/ค่ะ เกมของเราชื่อ Boss Mind เกมต่อสู้ที่บอสอ่านใจคุณได้ และเรียนรู้จากผู้เล่นทุกคน"
-2. **Hook (0:10-0:30)** "ชนะบอสแล้วได้การ์ดท่าที่เปลี่ยนการต่อสู้จริง และเก็บเป็น NFT บน KUB Mainnet ได้ จุดเด่นคือเริ่มเล่นทันที ไม่ต้องมีกระเป๋า มีโมเดลทายท่า 10 ตัว การ์ด 8 ใบ"
-3. **กติกา (0:30-0:50)** "เลือก หมัด เตะ การ์ด ทุ่ม ภายใน 5 วินาที แพ้ชนะแบบเป่ายิ้งฉุบ ทุ่มแรงสุด 20 เลือดฝ่ายละ 100 ง่ายต่อการเรียนรู้ ส่วนที่ยากคือบอสพยายามทายท่าเรา"
-4. **สมองบอส (0:50-1:10)** "บอสใช้ผู้เชี่ยวชาญ 10 ตัว ดูท่าที่ชอบ ลำดับท่า นิสัยหลังชนะแพ้ สถิติของทุกคน ทุก 60 ท่าที่เรียนรู้ขึ้น 1 เลเวล ถ้าเล่นท่าเดิมซ้ำ มันจะประกาศ BOSS LEARNED แล้วบล็อก ไม่ใช้ LLM ตอนเล่น เร็วและเป็นธรรม"
-5. **ไลฟ์เดโม (1:10-2:10)** "มาดูของจริงครับ" เล่น 2-3 ยก ชนะบอส (ถ้าบอสยาก ใช้ท่าทุ่มและสลับท่า) "ผลถูกบันทึกบน KUB Mainnet แล้ว ตอนนี้กำลังสุ่มการ์ดจากบล็อกแฮช รอ 15-25 วินาทีตามบล็อกบนเชน" การ์ดเด้ง "ได้ Iron Fist ครับ ใบนี้ทำให้หมัดที่ชนะแรงขึ้น" กด "เชื่อมกระเป๋าเพื่อเก็บการ์ดนี้" ยืนยันใน KUB Wallet
-6. **ลูปทั้งหมด (2:10-2:20)** "สู้ ชนะ สุ่มการ์ด มินต์ รับรางวัล ผู้เล่นจ่าย gas แค่ตอนเก็บการ์ดครั้งเดียว"
-7. **บล็อกเชนใช้ตรงไหน (2:20-2:50)** "ห้าจุดครับ หนึ่ง จบแมตช์บันทึกผลและสถานะบอสลงสัญญา สอง ชนะแล้วสัญญาสุ่มการ์ดจาก blockhash ของบล็อกถัดไป เซิร์ฟเวอร์กับผู้เล่นเลือกเองไม่ได้ สาม กดเก็บการ์ดมินต์เป็น ERC-721 สี่ จ่ายรางวัล USDT ให้เจ้าของ NFT ห้า ตรวจสอบได้บน KubScan" เปิด KubScan โชว์สัญญาที่ยืนยันซอร์สแล้ว และ tx มินต์ที่เพิ่งทำ
-8. **การ์ด 8 ใบ (2:50-3:00)** "การ์ดมี 8 ใบ ใบละ 12.5% เช่น Vampire ฟื้นเลือด Second Wind รอดตายหนึ่งครั้ง Mind Veil ทำให้บอสทายไม่ได้ 3 ยก"
-9. **ชนะแล้วได้อะไร (3:00-3:15)** "ชนะแล้วได้สามอย่าง การ์ดท่า (ได้ทันทีแม้เป็น Guest) NFT ที่เป็นของเรา และ USDT 0.01 จากกองรางวัลบนเชน แมตช์ละครั้ง กองรางวัลเล็กเพราะเป็นเดโม และแพ้ไม่ได้การ์ด"
-10. **หลักฐาน (3:15-3:25)** "สัญญาและกองรางวัลยืนยันซอร์สแล้ว และนี่คือ tx จริง บันทึกแมตช์ มินต์ จ่ายรางวัล"
-11. **สร้างด้วย AI (3:25-3:45)** "สร้างด้วย Claude Code และ Claude ทั้งหมด เกมใช้ Phaser กับ Three.js สมองบอส สัญญา 2 ตัว เซิร์ฟเวอร์ relayer การดีพลอย และการทดสอบบนเชนจริง ตัวเกมไม่ใช้ LLM ตอนเล่น"
-12. **โบนัส (3:45-3:55)** "USDT ใช้งานจริงเป็นรางวัลหลังมินต์ ส่วน Solana เราไม่ได้ทำ เลือกทำเส้นทาง KUB ให้สมบูรณ์ก่อน"
-13. **ต่อไป (3:55-4:05)** "ต่อไปจะมีการ์ดเพิ่มและซีซัน ทัวร์นาเมนต์บอสที่อันดับอยู่บนเชน และกองรางวัลที่ผู้เล่นกับสปอนเซอร์ร่วมเติม"
-14. **ปิด (4:05-4:15)** "เล่นได้เลยที่ boss-mind.onrender.com ซอร์สโค้ดอยู่บน GitHub ขอบคุณครับ/ค่ะ"
+| # | Slide | Say |
+|---|---|---|
+| 1 | Cover | "Hi, we're Boss Mind — a fighting game where the boss reads your mind." |
+| 2 | Hook | "It predicts your next move and learns from every player. Beat it, win a move card, keep it on KUB Chain. Ten models, eight cards, zero wallets to start." |
+| 3 | The idea | "Most Web3 games ask for a wallet and a fee first. We flip it: play first, own what you win. We use the chain only where it adds trust — fairness, ownership, rewards." |
+| 4 | Boss brain | "Ten experts: your favourite move, sequences, repeated patterns, habits after a win or loss, every player's stats, your own history. Every 60 moves learned, it levels up." |
+| 5 | How it thinks | "Every turn: predict, weigh the experts that were right this match, choose the best expected payoff, adapt — spam a move and it blocks it. No LLM at runtime." |
+| 6 | Live demo | [Play 2–3 rounds, win] "The result is on KUB Mainnet; the card is drawn from a block hash — about 20 seconds of real blocks." [Card, Connect wallet, confirm] "One tap, it's my NFT." |
+| 7 | Where we use KUB | "Result saved, card drawn from the next block hash, card minted as NFT, 0.01 USDT paid to the owner. Guests pay nothing; you pay gas only to keep your card." |
+| 8 | Contract 1 | "BossMindChain: recordMatch saves results; revealCard draws from a block that didn't exist when the match was saved, so nobody can pick the card; mintCard creates the ERC-721." |
+| 9 | Contract 2 | "BountyPool holds USDT, pays once per match with a cap, only after the chain shows you own that NFT. Both verified on KubScan." [Show KubScan] |
+| 10 | Rewards | "You win three things: a card that changes your next fight, an NFT you own, and USDT." |
+| 11 | Built with AI | "Built with Claude Code: game, boss brain, both contracts, server, deployment. USDT bonus is live; Solana we didn't build." |
+| 12 | Thank you | "Scan the QR to play right now. Thank you!" |
 
-**ถ้าเวลาจำกัด 2 นาที:** ใช้เฉพาะหน้า 1, 2, 5, 7, 9, 11, 14 และตัดกติกา/สมองบอส/การ์ด/หลักฐานออก
+## Q&A (1–2 sentences each)
 
-**ถามตอบที่เจอบ่อย**
-- *ทำไมสุ่มด้วย blockhash ไม่ใช้ VRF?* เป็นการ์ดที่ไม่มีมูลค่า blockhash ของบล็อกอนาคตโปร่งใสและตรวจสอบได้ ถ้าผูกกับเงินก้อนใหญ่ต้องใช้วิธีที่ทนการโน้มเอียงมากกว่านี้
-- *Guest เสีย gas ไหม?* ไม่ เซิร์ฟเวอร์จ่าย ผู้เล่นจ่ายเฉพาะตอนมินต์
-- *กันโกงอย่างไร?* รางวัล USDT จ่ายเมื่อเซิร์ฟเวอร์ตรวจบนเชนว่าเป็นเจ้าของ NFT ของแมตช์นั้นจริง จ่ายซ้ำไม่ได้
-- *ไม่มี Solana?* ไม่ได้ทำ ตั้งใจให้ KUB ครบก่อน
+- **Why on-chain, not a database?** The card draw must be fair, the boss record tamper-proof, and the reward must reach the real owner. We could edit a database; we can't edit the chain.
+- **Is block-hash randomness fair?** The block didn't exist when the match was saved, so neither we nor the player can choose the card; a block producer could bias one block in theory, which is acceptable for items without big money value. For high-value prizes we'd move to Durian Entropy or a VRF.
+- **How limited is the USDT pool?** Each payout is 0.01 USDT with a hard cap of 0.02 per payout in the contract, once per match; the demo pool holds only a few cents, so it runs out after a few wins and the owner tops it up.
+- **Can players cheat?** Results need 3+ moves and the server rate-limits chain writes; each match mints once and pays once, and USDT goes only to the on-chain NFT owner. Win results are reported by our server, so a determined cheater could fake a win, but the prize is a low-value card and a capped reward.
+- **Security / audits?** Both contracts are source-verified on KubScan and tested on a local EVM and on the real chain; they are not audited yet, and we'd audit before handling real money.
+- **Who pays gas?** Our relayer pays for recording and drawing; the player pays only to mint, about one cent.
+- **Does it scale?** Chain writes are one small tx per match from a single relayer, queued in order; for more players we'd batch results, add more relayers, and keep stats in a database (Supabase today).
+- **Where is the AI?** The boss uses ten lightweight predictors weighted by accuracy — no LLM at runtime, so it's fast and explainable. Claude Code wrote almost all the code: game, boss AI, contracts, server, deployment.
+- **Why no Solana?** We chose to make one chain complete and verifiable first.
+- **What's next?** More cards and seasons, boss tournaments with on-chain rankings, an audited contract, and a prize pool funded by players and sponsors.
