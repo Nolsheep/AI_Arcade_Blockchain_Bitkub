@@ -10,6 +10,7 @@ export function createPersist(ENV, dataDir, files) {
   const enabled = !!(url && key);
   const headers = { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
   const timers = new Map();
+  const status = { enabled, hasUrl: !!url, hasKey: !!key, keyPrefix: key ? key.slice(0, 7) : '', lastOk: null, lastError: null, restored: [] };
   const MAX = 4_000_000;   // ตัดไฟล์ผลที่ใหญ่เกิน ~4MB ทางฝั่งเก็บ (เก็บท้ายไฟล์)
 
   async function hydrate() {
@@ -22,8 +23,9 @@ export function createPersist(ENV, dataDir, files) {
         const r = await fetch(`${url}/rest/v1/kv?key=eq.${encodeURIComponent(f)}&select=value`, { headers, signal: AbortSignal.timeout(8000) });
         const rows = await r.json();
         if (Array.isArray(rows) && rows[0]?.value) { fs.mkdirSync(dataDir, { recursive: true }); fs.writeFileSync(p, rows[0].value); restored.push(f); }
-      } catch (e) { console.error('persist hydrate', f, e.message); }
+      } catch (e) { console.error('persist hydrate', f, e.message); status.lastError = 'hydrate ' + f + ': ' + e.message; }
     }
+    status.restored = restored;
     if (restored.length) console.log('กู้ข้อมูลจาก Supabase:', restored.join(', '));
     return { enabled: true, restored };
   }
@@ -37,9 +39,9 @@ export function createPersist(ENV, dataDir, files) {
         if (v.length > MAX) v = v.slice(v.indexOf('\n', v.length - MAX) + 1);
         const r = await fetch(`${url}/rest/v1/kv?on_conflict=key`, { method: 'POST', headers: { ...headers, Prefer: 'resolution=merge-duplicates' },
           body: JSON.stringify({ key: file, value: v, updated_at: new Date().toISOString() }), signal: AbortSignal.timeout(10000) });
-        if (!r.ok) console.error('persist upsert', file, r.status, (await r.text()).slice(0, 120));
-      } catch (e) { console.error('persist upsert', file, e.message); }
+        if (!r.ok) { const t = (await r.text()).slice(0, 160); console.error('persist upsert', file, r.status, t); status.lastError = `upsert ${file}: ${r.status} ${t}`; } else { status.lastOk = new Date().toISOString(); }
+      } catch (e) { console.error('persist upsert', file, e.message); status.lastError = 'upsert ' + file + ': ' + e.message; }
     }, 2000));
   }
-  return { enabled, hydrate, touch };
+  return { enabled, hydrate, touch, status };
 }

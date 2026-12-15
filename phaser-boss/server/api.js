@@ -172,6 +172,7 @@ export async function handleApi(req, res) {
       return send(200, { enabled: chain.enabled, contract: chain.address, explorer: chain.explorer, relayer: chain.relayer,
         balance: await chain.balance(), local: { level: levelOf(st), matches: st.matches, learnedMoves: st.version }, onchain: await chain.onchainBoss() }), true;
     }
+    if (req.method === 'GET' && url === '/api/health') return send(200, { chain: chain.enabled, bountyPool: !!chain.bountyPool, persist: persist.status, uptimeSec: Math.round(process.uptime()) }), true;
     if (req.method === 'GET' && url === '/api/tx') { const h = new URL(req.url, 'http://x').searchParams.get('hash') || ''; return send(200, { status: chain.status(h) }), true; }
     if (req.method === 'GET' && url === '/api/card') { const d = new URL(req.url, 'http://x').searchParams.get('digest') || ''; return send(200, await card(d)), true; }
     if (req.method === 'POST' && url === '/api/bounty') { const b = await readBody(req); return send(200, await chain.claimBounty(String(b.tokenId || ''), String(b.digest || ''), String(b.address || ''))), true; }
