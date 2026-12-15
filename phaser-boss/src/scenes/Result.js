@@ -90,7 +90,13 @@ export class Result extends Phaser.Scene {
       this.boardObjs.forEach(o => o.setVisible(showB)); this.badgeObjs.forEach(o => o.setVisible(!showB));
     }, { size: 13 });
     const cfg = this.registry.get('config')?.chain || {};
+    // ระหว่างรอบล็อกเชน (~15-25 วินาที) แสดงตัวนับ + ไอคอนการ์ดคว่ำ ให้รู้ว่ากำลังทำงานอยู่
+    const back = txtTh(this, x + w / 2, y + 100, '🃏', 34, '#ff7aa8'); objs.push(back);
+    this.tweens.add({ targets: back, angle: { from: -8, to: 8 }, duration: 380, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    let sec = 0; const tick = this.time.addEvent({ delay: 1000, loop: true, callback: () => { sec++; msg.setText(`กำลังสุ่มการ์ดจากบล็อกแฮชบน KUB… ${sec} วิ\n(ใช้เวลาราว 15-25 วินาที)`); } });
+    msg.setText('กำลังสุ่มการ์ดจากบล็อกแฮชบน KUB…\n(ใช้เวลาราว 15-25 วินาที)').setY(y + 56);
     const r = await api.card(digest);
+    tick.remove(); back.destroy(); this.tweens.killTweensOf(back);
     if (!this.scene.isActive()) return;
     const c = r?.ok ? cardById(r.card) : null;
     if (!c) { msg.setText(chain.enabled ? 'สุ่มการ์ดไม่สำเร็จ ลองชนะอีกครั้ง' : 'โหมดออฟไลน์: ยังไม่มีการ์ด (เซิร์ฟเวอร์ยังไม่เชื่อม KUB)'); return; }
