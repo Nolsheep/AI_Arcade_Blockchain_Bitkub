@@ -1,0 +1,169 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>Boss Mind</title>
+<style>
+@font-face{font-family:Kanit;font-weight:400;src:url(fonts/kanit-thai-400-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Kanit;font-weight:400;src:url(fonts/kanit-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2600-27BF}
+@font-face{font-family:Kanit;font-weight:700;src:url(fonts/kanit-thai-700-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Kanit;font-weight:700;src:url(fonts/kanit-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2600-27BF}
+@font-face{font-family:PS;src:url(fonts/press-start-2p-latin-400-normal.woff2)}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0}
+html,body{background:#07071a;font-family:Kanit,"Noto Color Emoji",sans-serif;color:#eef}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;padding:80px 110px;
+  background:radial-gradient(ellipse at 75% 20%,#3a0b52 0%,#120a33 45%,#07071a 80%)}
+.slide:after{content:"";position:absolute;left:0;right:0;bottom:0;height:220px;opacity:.35;
+  background:linear-gradient(transparent,#ff3d7f33),repeating-linear-gradient(90deg,#b46bff33 0 2px,transparent 2px 90px)}
+.px{font-family:PS,monospace}
+h1{font-family:PS;font-size:96px;color:#ff3d7f;text-shadow:0 0 30px #ff3d7f,6px 6px 0 #38e8ff;line-height:1.3}
+h2{font-size:68px;font-weight:700;color:#ffd23f;margin-bottom:36px;text-shadow:0 0 20px #ffd23f55}
+h2 small{font-family:PS;font-size:20px;color:#38e8ff;display:block;margin-bottom:14px;text-shadow:none;letter-spacing:2px}
+p,li{font-size:38px;line-height:1.55;color:#dde}
+ul{list-style:none;padding:0}
+li{margin:12px 0;padding-left:46px;position:relative}
+li:before{content:"▶";position:absolute;left:0;color:#ff3d7f;font-size:28px;top:4px}
+b{color:#38e8ff}
+.shot{border:5px solid #38e8ff;border-radius:18px;box-shadow:0 0 40px #38e8ff66;display:block}
+.cols{display:flex;gap:70px;align-items:flex-start}
+.card{background:#12123acc;border:3px solid #38e8ff;border-radius:20px;padding:28px 34px}
+.card.hot{border-color:#ff3d7f}.card.gold{border-color:#ffd23f}
+.card h3{font-size:42px;margin-bottom:10px;color:#fff}
+.card p{font-size:32px}
+.num{font-family:PS;font-size:84px;color:#ffd23f;text-shadow:0 0 20px #ffd23f88}
+.foot{position:absolute;right:110px;bottom:40px;font-family:PS;font-size:16px;color:#8892c8;z-index:2}
+table{border-collapse:collapse;font-size:34px;width:100%}
+td,th{padding:12px 18px;border-bottom:2px solid #ffffff22;text-align:left}
+th{color:#ffd23f;font-weight:700}
+.win{color:#5fff9a}.lose{color:#ff7a7a}
+.flow{display:flex;align-items:center;gap:22px;margin-top:40px}
+.node{flex:1;text-align:center;background:#12123acc;border:3px solid #ff3d7f;border-radius:20px;padding:30px 14px;font-size:34px;font-weight:700}
+.arrow{font-size:60px;color:#ffd23f}
+.tag{display:inline-block;font-size:28px;padding:6px 20px;border-radius:30px;border:2px solid #38e8ff;color:#38e8ff;margin:6px 8px 6px 0}
+</style></head><body>
+
+<!-- 1 ปก -->
+<section class="slide" style="text-align:center;padding-top:150px">
+  <h1>BOSS MIND</h1>
+  <p style="font-size:54px;color:#ffd23f;margin-top:40px;font-weight:700">เกมต่อสู้ที่จอมมารจำท่าของผู้ท้าชิงทุกคน</p>
+  <p style="margin-top:20px">บอสอ่านใจ · เรียนรู้ · ยั่วด้วยบทพูดภาษาไทยที่อิงข้อมูลผู้เล่น</p>
+  <img class="shot" src="img/menu.png" style="width:760px;margin:60px auto 0">
+  <div class="foot">CREATED BY NOLSTALGIA · AI ARCADE · KUB CHAIN · 15 DEC 2026</div>
+</section>
+
+<!-- 2 ไอเดีย -->
+<section class="slide">
+  <h2><small>01 / IDEA</small>เกมที่ "ยิ่งมีคนเล่น บอสยิ่งเก่ง"</h2>
+  <div class="cols">
+    <ul style="flex:1.1">
+      <li>ผู้เล่นเลือก <b>หมัด · เตะ · การ์ด · ทุ่ม</b> ภายใน 3 วินาทีต่อยก</li>
+      <li>จอมมาร <b>ทำนายท่าถัดไป</b> จากนิสัยของคุณ และจากผู้ท้าชิงทุกคนที่เคยเล่น</li>
+      <li>ใช้ท่าซ้ำๆ = ถูกอ่านขาด ต้อง <b>ทำตัวคาดเดายาก</b> ถึงจะชนะ</li>
+      <li>บอส <b>พูดจายั่วเป็นภาษาไทย</b> โดยอ้างอิงพฤติกรรมจริงของผู้เล่น</li>
+    </ul>
+    <img class="shot" src="img/impact.png" style="width:760px;flex:none">
+  </div>
+</section>
+
+<!-- 3 วิธีเล่น -->
+<section class="slide">
+  <h2><small>02 / HOW TO PLAY</small>กฎเรียบง่าย เล่นได้ใน 10 วินาที</h2>
+  <div class="cols">
+    <table style="flex:1">
+      <tr><th>ท่า</th><th>ดาเมจ</th><th class="win">ชนะ</th><th class="lose">แพ้</th></tr>
+      <tr><td>👊 หมัด</td><td>10</td><td class="win">ทุ่ม</td><td class="lose">เตะ, การ์ด</td></tr>
+      <tr><td>🦵 เตะ</td><td>14</td><td class="win">หมัด</td><td class="lose">ทุ่ม</td></tr>
+      <tr><td>🛡️ การ์ด</td><td>สวน 6</td><td class="win">หมัด, เตะ</td><td class="lose">ทุ่ม</td></tr>
+      <tr><td>🤼 ทุ่ม</td><td>20</td><td class="win">เตะ, การ์ด</td><td class="lose">หมัด</td></tr>
+    </table>
+    <img class="shot" src="img/guide.png" style="width:700px;flex:none">
+  </div>
+  <p style="margin-top:40px">ท่าเดียวกันชนกัน = เจ็บทั้งคู่ครึ่งหนึ่ง · ไม่เลือกทันเวลา = การ์ดอัตโนมัติ · HP 100 ใครหมดก่อนแพ้</p>
+</section>
+
+<!-- 4 สมองบอส -->
+<section class="slide">
+  <h2><small>03 / BOSS BRAIN</small>บอสอ่านใจอย่างไร</h2>
+  <div class="flow">
+    <div class="node">สถิติท่าของ<br>ผู้ท้าชิงทุกคน</div><div class="arrow">+</div>
+    <div class="node">นิสัยของ<br>ผู้เล่นคนนี้</div><div class="arrow">▶</div>
+    <div class="node" style="border-color:#ffd23f">ความน่าจะเป็น<br>ของท่าถัดไป</div><div class="arrow">▶</div>
+    <div class="node" style="border-color:#38e8ff">เลือกท่าที่<br>ได้เปรียบที่สุด</div>
+  </div>
+  <ul style="margin-top:50px">
+    <li>ผู้เชี่ยวชาญ 10 ตัวทายท่าคนละมุม: ท่าชอบ · ลำดับ 1-3 ท่า · แพทเทิร์นซ้ำ · นิสัยหลังชนะ/แพ้ · การสวนท่าบอส · ผู้ท้าชิงทุกคน · ประวัติข้ามแมตช์</li>
+    <li>ถ่วงน้ำหนักผู้เชี่ยวชาญด้วยความแม่นของแมตช์นั้น (เรียนรู้ระหว่างเล่น) แล้วเลือกท่าที่ได้ผลตอบแทนคาดหวังสูงสุด ถ้าผู้เล่นพยายามสวนบอสจะผสมกลยุทธ์กันถูกจับทาง</li>
+    <li>ผู้เล่นเห็นสิ่งที่บอส "คิด" ทุกยก ในแผง <b>บอสคาดการณ์</b> — โปร่งใสและสนุก</li>
+  </ul>
+</section>
+
+<!-- 5 จำผู้เล่น + อธิบายเหตุผล -->
+<section class="slide">
+  <h2><small>04 / MEMORY & EXPLAINABLE AI</small>บอสจำคุณข้ามแมตช์ และบอกเหตุผลได้</h2>
+  <div class="cols">
+    <ul style="flex:1.1">
+      <li>บอสเก็บ <b>โปรไฟล์ของผู้เล่นแต่ละชื่อ</b> กลับมาเล่นอีกครั้งบอสทักว่า "ข้าจำได้ว่าเจ้าชอบเตะ"</li>
+      <li>แผง <b>บอสคาดการณ์</b> แสดงความน่าจะเป็นของแต่ละท่า และ <b>เหตุผล</b> ("อ่านจาก: แพทเทิร์นที่คุณเล่นซ้ำ")</li>
+      <li>จับได้ว่าผู้เล่นติดท่าโปรดหรือวนลูป แล้ว <b>ประกาศและบล็อกจริง</b></li>
+      <li>ไม่ต้องใช้ LLM หรือเน็ต ทำงานในเกมเอง ตอบสนองทันที ไม่มีจุดล่มจากบริการภายนอก</li>
+    </ul>
+    <img class="shot" src="img/fight.png" style="width:760px;flex:none">
+  </div>
+</section>
+
+<!-- 6 หน้าจอ -->
+<section class="slide">
+  <h2><small>05 / EXPERIENCE</small>ภาพ เสียง เอฟเฟกต์ แบบอาร์เคด</h2>
+  <div class="cols">
+    <img class="shot" src="img/select.png" style="width:900px;flex:none">
+    <ul style="flex:1">
+      <li>นักสู้ 6 ตัว · สีออร่า 6 สี · เครื่องประดับ 5 แบบ</li>
+      <li>พิกเซลอาร์ตวาดด้วยโค้ด ฉากนีออนซิตี้</li>
+      <li>จอสั่น · hit-stop · อนุภาค · K.O. สโลว์โมชัน</li>
+      <li>เสียงและเพลง chiptune สังเคราะห์เอง</li>
+      <li>สกอร์บอร์ด (เฉพาะผู้เล่นจริง ไม่ซ้ำชื่อ)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 ทดลอง 1000 ครั้ง -->
+<section class="slide">
+  <h2><small>06 / SIMULATION</small>ทดลองจำลอง 1,000 แมตช์</h2>
+  <div class="cols" style="gap:50px">
+    <div class="card gold" style="flex:1;text-align:center"><div class="num">8.1%</div><p>ผู้เล่นจำลองชนะบอส<br>(81 จาก 1,000)</p></div>
+    <div class="card" style="flex:1;text-align:center"><div class="num">9.9</div><p>จำนวนยกเฉลี่ยต่อแมตช์</p></div>
+    <div class="card hot" style="flex:1;text-align:center"><div class="num">8</div><p>สไตล์ผู้เล่นจำลอง</p></div>
+  </div>
+  <table style="margin-top:50px;font-size:32px">
+    <tr><th>สไตล์</th><th>ชนะบอส</th><th>คะแนนเฉลี่ย</th></tr>
+    <tr><td>สายหมัด</td><td class="win">29.8%</td><td>705</td></tr>
+    <tr><td>ทุ่มรัวๆ</td><td class="win">17.0%</td><td>700</td></tr>
+    <tr><td>สุ่มล้วน</td><td>7.6%</td><td>509</td></tr>
+    <tr><td>วนลูป 4 ท่า / สลับหมัดเตะ / การ์ดรัว / ชนะท่าก่อนหน้า</td><td class="lose">0%</td><td>208 – 471</td></tr>
+  </table>
+  <p style="font-size:28px;margin-top:24px;color:#8892c8">ผู้เล่นจำลองเป็นสคริปต์ ไม่ใช่คนจริง ใช้ดูว่าบอสจับแพทเทิร์นได้ ยังไม่ได้ปรับสมดุลกับผู้เล่นจริง</p>
+</section>
+
+<!-- 8 สถาปัตยกรรม -->
+<section class="slide">
+  <h2><small>07 / ARCHITECTURE</small>แยกโมดูล ต่อยอดวันงานได้</h2>
+  <div class="cols" style="gap:36px">
+    <div class="card" style="flex:1"><h3>ระบบท่า</h3><p>กฎแพ้ชนะ/ดาเมจ แยกจากภาพ ปรับสมดุลได้ที่เดียว</p></div>
+    <div class="card hot" style="flex:1"><h3>สมองบอส</h3><p>ทำนาย + เลือกท่า เรียนรู้จากสถิติทุกคน</p></div>
+    <div class="card gold" style="flex:1"><h3>เซิร์ฟเวอร์</h3><p>สถิติ · โปรไฟล์ผู้เล่น · สกอร์บอร์ด · ส่งธุรกรรมขึ้นเชน</p></div>
+    <div class="card" style="flex:1"><h3>ออนเชน</h3><p>โมดูลแยก ตอนนี้เป็นสตับ พร้อมสัญญา ResultLog</p></div>
+  </div>
+  <p style="margin-top:50px">เวอร์ชันที่ใช้งาน: <b>Phaser 3</b> (เล่นบนเว็บ) · ฉากต่อสู้ <b>3D ด้วย Three.js</b> พร้อมโหมด 2D สำรอง</p>
+  <p><span class="tag">Phaser 3</span><span class="tag">Three.js</span><span class="tag">Node.js</span><span class="tag">KUB Chain</span><span class="tag">ElevenLabs (แผน)</span><span class="tag">Tencent Cloud (แผน)</span></p>
+</section>
+
+<!-- 9 กติกางาน + แผน -->
+<section class="slide">
+  <h2><small>08 / EVENT & NEXT</small>ตรงกติกางาน และแผนต่อไป</h2>
+  <div class="cols">
+    <div class="card gold" style="flex:1"><h3>ตามกติกา</h3>
+      <ul><li style="font-size:32px">ไม่มีการจ่ายเงิน/KUB ในเกม</li><li style="font-size:32px">ไม่มี gacha หรือพนัน</li><li style="font-size:32px">เชนใช้บันทึกผลฟรีเท่านั้น (บันทึกแค่ digest + ผลแพ้ชนะ ไม่มีโทเค็น)</li></ul></div>
+    <div class="card" style="flex:1"><h3>ก่อน/ในวันงาน</h3>
+      <ul><li style="font-size:32px">ต่อสัญญา ResultLog บน KUB (ต้องเช็คเรื่องค่า gas กับผู้จัด)</li><li style="font-size:32px">เสียงบอสด้วย ElevenLabs</li><li style="font-size:32px">ย้ายเซิร์ฟเวอร์ขึ้น Tencent Cloud</li><li style="font-size:32px">ทดสอบกับผู้เล่นจริง แล้วปรับสมดุลบอส</li></ul></div>
+  </div>
+  <p style="margin-top:40px;font-size:30px;color:#8892c8">สถานะปัจจุบัน: เล่นได้ในเครื่อง (<span class="px" style="font-size:20px">npm run dev</span>) · ส่วนออนเชนเป็นสตับ ยังไม่ได้เขียนลง KUB จริง</p>
+  <div class="foot">THANK YOU</div>
+</section>
+</body></html>

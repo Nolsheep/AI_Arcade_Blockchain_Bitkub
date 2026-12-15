@@ -1,0 +1,5 @@
+.env
+data/
+.env.bak
+docs/
+.vscode/

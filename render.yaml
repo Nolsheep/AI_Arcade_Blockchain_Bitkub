@@ -1,0 +1,16 @@
+# Render Blueprint: เชื่อม GitHub repo แล้วกด New → Blueprint
+services:
+  - type: web
+    name: boss-mind
+    runtime: docker
+    rootDir: phaser-boss
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/config
+    envVars:
+      - { key: KUB_NETWORK, value: mainnet }
+      - { key: KUB_RESULT_ADDRESS, value: "0x4a007f11dadC8170219b6a6D99aC6b69F8d75687" }
+      - { key: BOUNTY_POOL_ADDRESS, value: "0xedCB5e7f14b3aa1D0267Faaad26BA773DC06dcE3" }
+      - { key: PORT, value: "8002" }
+      - { key: KUB_PRIVATE_KEY, sync: false }      # ใส่เองใน dashboard เท่านั้น
+      - { key: VITE_WC_PROJECT_ID, sync: false }

@@ -1,0 +1,23 @@
+{
+  "name": "boss-mind-phaser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "start": "vite build && node server/index.js"
+  },
+  "dependencies": {
+    "@fontsource/kanit": "^5.2.0",
+    "@fontsource/press-start-2p": "^5.2.0",
+    "@walletconnect/ethereum-provider": "^2.26.2",
+    "ethers": "^6.17.0",
+    "phaser": "3.90.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "solc": "^0.8.26",
+    "vite": "^6.0.0"
+  }
+}

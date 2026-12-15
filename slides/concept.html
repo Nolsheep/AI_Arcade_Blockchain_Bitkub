@@ -1,0 +1,184 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>Boss Mind — Concept</title>
+<style>
+@font-face{font-family:Kanit;font-weight:400;src:url(fonts/kanit-thai-400-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Kanit;font-weight:400;src:url(fonts/kanit-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2600-27BF}
+@font-face{font-family:Kanit;font-weight:700;src:url(fonts/kanit-thai-700-normal.woff2);unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Kanit;font-weight:700;src:url(fonts/kanit-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2600-27BF}
+@font-face{font-family:PS;src:url(fonts/press-start-2p-latin-400-normal.woff2)}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0}
+html,body{background:#07071a;font-family:Kanit,sans-serif;color:#eef}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;page-break-after:always;padding:80px 110px;background:radial-gradient(ellipse at 78% 18%,#3a0b52 0%,#120a33 45%,#07071a 82%)}
+.slide:after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;opacity:.3;background:linear-gradient(transparent,#ff3d7f33),repeating-linear-gradient(90deg,#b46bff33 0 2px,transparent 2px 90px)}
+h1{font-family:PS;font-size:104px;color:#ff3d7f;text-shadow:0 0 30px #ff3d7f,6px 6px 0 #38e8ff;line-height:1.3}
+h2{font-size:66px;font-weight:700;color:#ffd23f;margin-bottom:34px;text-shadow:0 0 20px #ffd23f55;line-height:1.2}
+h2 small{font-family:PS;font-size:19px;color:#38e8ff;display:block;margin-bottom:14px;text-shadow:none;letter-spacing:2px}
+p,li{font-size:38px;line-height:1.55;color:#dde}
+ul{list-style:none;padding:0}li{margin:12px 0;padding-left:46px;position:relative}
+li:before{content:"▶";position:absolute;left:0;color:#ff3d7f;font-size:26px;top:5px}
+b{color:#38e8ff}.hot{color:#ff7aa8}.gold{color:#ffd23f}
+.shot{border:5px solid #38e8ff;border-radius:18px;box-shadow:0 0 40px #38e8ff66;display:block}
+.cols{display:flex;gap:64px;align-items:flex-start}
+.card{background:#12123acc;border:3px solid #38e8ff;border-radius:20px;padding:26px 32px}
+.card.hot{border-color:#ff3d7f}.card.gold{border-color:#ffd23f}
+.card h3{font-size:44px;margin-bottom:8px;color:#fff}.card p{font-size:31px;line-height:1.45}
+.big{font-size:84px;font-weight:700;color:#ffd23f;text-shadow:0 0 20px #ffd23f88;line-height:1.1}
+.foot{position:absolute;right:110px;bottom:38px;font-family:PS;font-size:15px;color:#8892c8;z-index:2}
+.flow{display:flex;align-items:center;gap:18px;margin-top:46px}
+.node{flex:1;text-align:center;background:#12123acc;border:3px solid #ff3d7f;border-radius:20px;padding:30px 12px;font-size:33px;font-weight:700;line-height:1.3}
+.arrow{font-size:56px;color:#ffd23f}
+table{border-collapse:collapse;font-size:34px;width:100%}td,th{padding:12px 18px;border-bottom:2px solid #ffffff22;text-align:left}th{color:#ffd23f}
+.win{color:#5fff9a}.lose{color:#ff7a7a}
+.tag{display:inline-block;font-size:27px;padding:6px 20px;border-radius:30px;border:2px solid #38e8ff;color:#38e8ff;margin:6px 8px 6px 0}
+.quote{font-size:56px;font-weight:700;color:#fff;line-height:1.35}
+</style></head><body>
+
+<!-- 1 ปก -->
+<section class="slide" style="text-align:center;padding-top:130px">
+  <h1>BOSS MIND</h1>
+  <p class="quote" style="color:#ffd23f;margin-top:34px">ยิ่งมีคนเล่น บอสยิ่งเก่ง</p>
+  <p style="margin-top:12px">เกมต่อสู้เลือกท่าที่บอสจำนิสัยของผู้ท้าชิงทุกคน</p>
+  <img class="shot" src="img3d/menu.png" style="width:880px;margin:44px auto 0">
+  <div class="foot">CREATED BY NOLSTALGIA · AI ARCADE · KUB CHAIN · 15 DEC 2026</div>
+</section>
+
+<!-- 2 ช่องว่าง -->
+<section class="slide">
+  <h2><small>01 / THE GAP</small>บอสในเกมส่วนใหญ่ "ตายตัว" เล่นรอบที่สิบก็รู้ทัน</h2>
+  <ul style="width:1500px">
+    <li>บอสทั่วไปมีแพทเทิร์นตายตัว ผู้เล่นจำได้แล้ว <b>ความตื่นเต้นหมด</b></li>
+    <li>AI ในเกมมักเป็น <b>กล่องดำ</b> ผู้เล่นไม่รู้ว่าทำไมมันตัดสินใจแบบนั้น</li>
+    <li>ผู้เล่นทุกคนเจอบอสตัวเดียวกัน <b>ไม่มีใครส่งอะไรต่อให้ใคร</b> การเล่นของคุณไม่เปลี่ยนโลกของเกม</li>
+  </ul>
+  <p class="quote" style="margin-top:56px;color:#ffd23f">ถ้าบอส "จำ" คุณและทุกคนที่เคยมาก่อนได้ล่ะ?</p>
+</section>
+
+<!-- 3 ไอเดียหลัก -->
+<section class="slide">
+  <h2><small>02 / THE IDEA</small>บอสตัวเดียว ที่เรียนรู้จากผู้ท้าชิงทุกคน</h2>
+  <div class="cols" style="gap:40px;margin-top:20px">
+    <div class="card" style="flex:1"><div class="big">จำ</div><p>บอสเก็บนิสัยการเลือกท่าของผู้เล่นทุกคนที่เคยเล่น และจำคนที่กลับมาด้วยชื่อ</p></div>
+    <div class="card hot" style="flex:1"><div class="big hot">เรียนรู้</div><p>ยิ่งมีท่าให้เรียน บอสยิ่งได้ EXP เลเวลบอสเพิ่มขึ้นจริง ผู้เล่นรุ่นหลังเจอบอสที่เก่งขึ้น</p></div>
+    <div class="card gold" style="flex:1"><div class="big gold">โปร่งใส</div><p>บอสบอกเหตุผลว่าอ่านจากอะไร ประกาศเมื่อจับนิสัยได้ ไม่ใช่กล่องดำ</p></div>
+  </div>
+  <p style="margin-top:56px">การเล่นของคุณ <b>ส่งต่อไปถึงคนถัดไป</b> ทุกแมตช์ทำให้โลกของเกมเปลี่ยนไป</p>
+</section>
+
+<!-- 4 ลูปการเล่น -->
+<section class="slide">
+  <h2><small>03 / CORE LOOP</small>หนึ่งแมตช์ ราว 2-3 นาที เล่นจบได้ในที่เดียว</h2>
+  <div class="flow">
+    <div class="node">เลือกท่า<br>ภายใน 5 วินาที</div><div class="arrow">▶</div>
+    <div class="node">ปะทะ<br>สโลว์โมชัน + กล้องเฉพาะท่า</div><div class="arrow">▶</div>
+    <div class="node" style="border-color:#ffd23f">บอสเรียนรู้<br>ท่าของคุณ +EXP</div><div class="arrow">▶</div>
+    <div class="node" style="border-color:#38e8ff">บอสเก่งขึ้น<br>คนต่อไปเจอบอส LV สูงกว่า</div>
+  </div>
+  <ul style="margin-top:56px">
+    <li>ชนะด้วย <b>การอ่านใจและหลอกบอส</b> ไม่ใช่ด้วยการกดรัว</li>
+    <li>ได้คะแนนโบนัสเมื่อ <b>คอมโบ</b> และเมื่อ <b>หลอกบอสสำเร็จ</b> (OUTSMARTED)</li>
+    <li>คะแนนขึ้นสกอร์บอร์ด รอบหน้าบอสจำคุณได้ตั้งแต่ยกแรก</li>
+  </ul>
+</section>
+
+<!-- 5 ระบบท่า -->
+<section class="slide">
+  <h2><small>04 / MOVES</small>กฎ 4 ท่าที่เรียนรู้ได้ใน 10 วินาที แต่มีเกมจิตวิทยา</h2>
+  <div class="cols">
+    <table style="flex:1.2">
+      <tr><th>ท่า</th><th>ดาเมจ</th><th class="win">ชนะ</th><th class="lose">แพ้</th></tr>
+      <tr><td>หมัด STRIKE</td><td>10</td><td class="win">ทุ่ม</td><td class="lose">เตะ, การ์ด</td></tr>
+      <tr><td>เตะ SLASH</td><td>14</td><td class="win">หมัด</td><td class="lose">ทุ่ม</td></tr>
+      <tr><td>การ์ด AEGIS</td><td>สวน 6</td><td class="win">หมัด, เตะ</td><td class="lose">ทุ่ม</td></tr>
+      <tr><td>ทุ่ม VORTEX</td><td>20</td><td class="win">เตะ, การ์ด</td><td class="lose">หมัด</td></tr>
+    </table>
+    <img class="shot" src="img3d/fight_vfx.png" style="width:780px;flex:none">
+  </div>
+  <p style="margin-top:34px">ท่าเดียวกันชนกัน = เจ็บทั้งคู่ · ไม่เลือกทัน = การ์ดอัตโนมัติ · ท่าที่แรงมีความเสี่ยงสูง จึงต้อง "คิดว่าบอสคิดอะไร"</p>
+</section>
+
+<!-- 6 บอสเรียนรู้อย่างไร -->
+<section class="slide">
+  <h2><small>05 / THE BOSS MIND</small>บอสคิดอย่างไร (ระดับแนวคิด)</h2>
+  <ul style="width:1700px">
+    <li>ทายท่าถัดไปจาก <b>หลายมุมพร้อมกัน</b>: ท่าที่ชอบ · ลำดับ 1-3 ท่า · แพทเทิร์นที่เล่นซ้ำ · นิสัยหลังชนะ/แพ้ · การพยายามสวนบอส · สถิติผู้ท้าชิงทุกคน · ประวัติของคุณ</li>
+    <li>มุมไหนแม่นในแมตช์นี้ บอสเชื่อมุมนั้นมากขึ้น <b>เรียนรู้ระหว่างเล่น</b></li>
+    <li>เมื่อจับนิสัยได้ บอส <b>ประกาศ</b> ("เจ้าชอบหมัดนะ... ข้าจะบล็อกให้!") แล้วบล็อกจริง ผู้เล่นยังมีเวลาเปลี่ยนท่า</li>
+    <li>เล่นแฟร์: บอส <b>ไม่เห็นท่าที่คุณกำลังเลือก</b> ใช้เฉพาะประวัติ</li>
+    <li>ถ้าผู้เล่นพยายามสวนบอส บอสจะ <b>ผสมกลยุทธ์</b> ไม่ให้ถูกจับทาง</li>
+  </ul>
+</section>
+
+<!-- 7 ตัวละคร -->
+<section class="slide">
+  <h2><small>06 / WORLD & HEROES</small>ไซเบอร์แฟนตาซี: ฮีโร่ 6 สาย ปะทะจอมมารน้ำลึก</h2>
+  <div class="cols">
+    <img class="shot" src="img3d/heroes.png" style="width:1050px;flex:none">
+    <ul style="flex:1">
+      <li><b>เงามีด</b> นักฆ่าเงาไซเบอร์</li>
+      <li><b>อัศวินอีจิส</b> เกราะมุก-ทอง โล่โฮโลแกรม</li>
+      <li><b>ปราชญ์อาร์เคน</b> วงรูนและคริสตัลลอย</li>
+      <li><b>คิตสึเนะนีออน</b> หน้ากากจิ้งจอก หางพลังงาน</li>
+      <li><b>ไททันบรูเซอร์</b> เกราะหนา กำปั้นยักษ์</li>
+      <li><b>ดราโคนิกแลนเซอร์</b> เขาแหลม ปีกใบมีด</li>
+      <li style="font-size:32px;color:#ff7aa8">ศัตรู: <b class="hot">จอมมาร MIND</b> ปีศาจกลจักรหนวดเยอะ สายฟ้าที่มือ</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8 ความก้าวหน้า -->
+<section class="slide">
+  <h2><small>07 / PROGRESSION</small>เลเวลบอสมาจากสิ่งที่บอส "เรียนรู้" จริง</h2>
+  <div class="cols">
+    <div style="flex:1">
+      <ul>
+        <li>ทุกท่าที่ผู้เล่นเล่น = <b>1 EXP</b> ของบอส ครบ 60 EXP = 1 LV (สูงสุด LV 20)</li>
+        <li>LV ต่ำ: บอสอ่านได้น้อย <b>ชนะง่าย</b> ผู้เล่นใหม่ไม่ท้อ</li>
+        <li>LV สูง: บอสเปิดความสามารถครบ ต้อง <b>เปลี่ยนนิสัย</b> ถึงจะชนะ</li>
+        <li>หน้าเมนูมี <b>หลอด EXP</b> บอกว่าอีกกี่ EXP ถึงเลเวลถัดไป และมีป้าย BOSS LEVEL UP</li>
+        <li>สกอร์บอร์ด (ไม่ซ้ำชื่อ) และ badge ผู้ล้มบอส</li>
+      </ul>
+    </div>
+    <img class="shot" src="img3d/result_win.png" style="width:820px;flex:none">
+  </div>
+</section>
+
+<!-- 9 ผู้เล่น -->
+<section class="slide">
+  <h2><small>08 / EXPERIENCE</small>ออกแบบให้เข้าใจเร็วและดูเดโมสนุก</h2>
+  <div class="cols" style="gap:40px">
+    <div class="card" style="flex:1"><h3>เล่นบนเว็บ</h3><p>ไม่ต้องติดตั้ง ไม่ต้องมีกระเป๋าคริปโต เปิดแล้วเล่นได้เลย</p></div>
+    <div class="card hot" style="flex:1"><h3>แมตช์สั้น</h3><p>2-3 นาทีต่อรอบ เหมาะกับงานอาเขตและการเดโมต่อหน้ากรรมการ</p></div>
+    <div class="card gold" style="flex:1"><h3>ดูแล้วว้าว</h3><p>กล้อง 3 มิติ สโลว์โมชัน เอฟเฟกต์เฉพาะท่า เสียง และดนตรีสังเคราะห์</p></div>
+  </div>
+  <img class="shot" src="img3d/fight_think.png" style="width:860px;margin:44px auto 0">
+</section>
+
+<!-- 10 เชน -->
+<section class="slide">
+  <h2><small>09 / WHY KUB CHAIN</small>เชนไว้ "พิสูจน์" ไม่ใช่ไว้ "จ่ายเงิน"</h2>
+  <ul style="width:1700px">
+    <li>ผลของทุกแมตช์มี <b>ลายนิ้วมือ (digest)</b> ตรวจย้อนหลังได้ว่าไม่ถูกแก้ ทำให้สกอร์บอร์ดและเลเวลบอสเชื่อถือได้</li>
+    <li>ผู้ชนะรับ <b>badge "Boss Slayer"</b> แบบโอนไม่ได้ (soulbound) เป็นหลักฐานที่ผู้เล่นถือเอง ไม่ต้องเชื่อเซิร์ฟเวอร์ของเรา</li>
+    <li>ผู้เล่น <b>ไม่ต้องจ่ายอะไร</b> ระบบส่งธุรกรรมแทน · ไม่มี gacha ไม่มีพนัน ไม่มีโทเค็นที่มีมูลค่า ตรงกติกางาน</li>
+  </ul>
+  <p style="margin-top:44px;font-size:32px;color:#ffb36b">สถานะตามจริง: สัญญาเขียนและคอมไพล์แล้ว ระบบส่งธุรกรรมเขียนแล้ว แต่ <b style="color:#ffb36b">ยังไม่ได้ดีพลอยบน KUB testnet</b> (รอเหรียญทดสอบ) ตอนนี้เกมบันทึกผลในเครื่อง</p>
+</section>
+
+<!-- 11 สถานะและแผน -->
+<section class="slide">
+  <h2><small>10 / STATUS & NEXT</small>ทำแล้ว · กำลังทำ · แผนต่อไป</h2>
+  <div class="cols" style="gap:36px">
+    <div class="card" style="flex:1"><h3 class="win">ทำแล้ว</h3><ul><li style="font-size:29px">เกม 3D ครบทุกหน้า</li><li style="font-size:29px">ฮีโร่ 6 สาย + จอมมาร</li><li style="font-size:29px">AI บอสเรียนรู้/จำข้ามแมตช์/อธิบายเหตุผล</li><li style="font-size:29px">EXP/LV บอส สกอร์บอร์ด</li><li style="font-size:29px">เอฟเฟกต์ เสียง กล้อง</li></ul></div>
+    <div class="card gold" style="flex:1"><h3 class="gold">กำลังทำ</h3><ul><li style="font-size:29px">ดีพลอยสัญญาและทำธุรกรรมจริงบน KUB testnet</li><li style="font-size:29px">ทดสอบกับผู้เล่นจริง ปรับสมดุล</li><li style="font-size:29px">วัดความลื่นบนเครื่องเดโม</li></ul></div>
+    <div class="card hot" style="flex:1"><h3 class="hot">แผนต่อไป</h3><ul><li style="font-size:29px">เสียงบอสด้วย ElevenLabs</li><li style="font-size:29px">ขึ้น Tencent Cloud รองรับผู้เล่นจำนวนมาก</li><li style="font-size:29px">ย้ายสถิติบอสขึ้นเชนให้ตรวจได้ทั้งหมด</li><li style="font-size:29px">โหมดผู้เล่นสองคนและกิจกรรมประจำสัปดาห์</li></ul></div>
+  </div>
+</section>
+
+<!-- 12 ปิด -->
+<section class="slide" style="text-align:center;padding-top:200px">
+  <h1 style="font-size:90px">BOSS MIND</h1>
+  <p class="quote" style="margin-top:40px;color:#ffd23f">ทุกแมตช์ที่คุณเล่น<br>ทำให้บอสเก่งขึ้นสำหรับคนต่อไป</p>
+  <p style="margin-top:50px">ลองสู้กับมันได้เลย</p>
+  <div class="foot">THANK YOU · CREATED BY NOLSTALGIA</div>
+</section>
+</body></html>
