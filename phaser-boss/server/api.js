@@ -36,6 +36,16 @@ const EXP_PER_LV = 60;                                              // EXP = จ
 const levelOf = st => Math.min(20, Math.floor((st.version || 0) / EXP_PER_LV));
 const expInfo = st => { const lv = levelOf(st), max = lv >= 20; return { bossLevel: lv, bossExp: max ? EXP_PER_LV : (st.version || 0) % EXP_PER_LV, bossExpNeed: EXP_PER_LV, bossMax: max }; };
 
+// เซิร์ฟเวอร์ใหม่/ดิสก์หาย (โฮสต์ฟรี): กู้เลเวลบอสและยอดแมตช์จากสัญญาบนเชน (ตารางท่าที่เรียนรู้จะเริ่มสะสมใหม่)
+setTimeout(async () => {
+  try {
+    const s = loadStats(); if (s.matches > 0 || !chain.enabled) return;
+    const b = await chain.onchainBoss(); if (!b || !b.matches) return;
+    s.version = b.learnedMoves; s.matches = b.matches; s.player_wins = b.playerWins; s.boss_wins = b.bossWins; saveStats(s);
+    console.log(`กู้สถานะบอสจากเชน: LV ${levelOf(s)}, ${b.matches} แมตช์`);
+  } catch (e) { console.error('กู้สถานะบอสจากเชนไม่สำเร็จ', e.message); }
+}, 1500);
+
 const PLAYERS_PATH = path.join(DATA, 'players.json');
 const loadPlayers = () => { try { return JSON.parse(fs.readFileSync(PLAYERS_PATH, 'utf8')); } catch { return {}; } };
 const savePlayers = o => { fs.mkdirSync(DATA, { recursive: true }); const t = PLAYERS_PATH + '.tmp'; fs.writeFileSync(t, JSON.stringify(o)); fs.renameSync(t, PLAYERS_PATH); };
