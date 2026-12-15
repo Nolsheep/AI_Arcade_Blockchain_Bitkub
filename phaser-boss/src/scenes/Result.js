@@ -8,6 +8,7 @@ import { chain } from '../chain/index.js';
 import { getStage } from '../fx3d/stage.js';
 import { cardById, addToCollection, markMinted } from '../core/cards.js';
 import { wallet, walletError } from '../chain/wallet.js';
+import { showCardPopup } from '../fx/cardArt.js';
 
 export class Result extends Phaser.Scene {
   constructor() { super('Result'); }
@@ -101,7 +102,7 @@ export class Result extends Phaser.Scene {
     if (!this.scene.isActive()) return;
     const c = r?.ok ? cardById(r.card) : null;
     if (!c) { msg.setText(chain.enabled ? 'สุ่มการ์ดไม่สำเร็จ ลองชนะอีกครั้ง' : 'โหมดออฟไลน์: ยังไม่มีการ์ด (เซิร์ฟเวอร์ยังไม่เชื่อม KUB)'); return; }
-    msg.destroy();
+    msg.destroy(); sfx.win(); showCardPopup(this, c);
     addToCollection({ digest, card: c.id, t: Date.now(), block: r.matchBlock });
     const me = this.registry.get('me'); me.card = c.id; this.registry.set('me', me);
     try { localStorage.setItem('bossme2', JSON.stringify(me)); } catch { /* ไม่เป็นไร */ }
