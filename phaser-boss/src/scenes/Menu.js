@@ -40,7 +40,7 @@ export class Menu extends Phaser.Scene {
     const x = 700, y = 150, w = 240;
     const g = this.add.graphics();
     g.fillStyle(0x000000, .6).fillRoundedRect(x, y, w, 230, 10).lineStyle(2, 0xffd23f, .7).strokeRoundedRect(x, y, w, 230, 10);
-    txtPx(this, x + w / 2, y + 20, '🏆 TOP 8', 12, '#ffd23f');
+    txtPx(this, x + w / 2, y + 20, '🏆 RANKING', 12, '#ffd23f');
     const lb = await api.leaderboard();
     if (!this.scene.isActive()) return;
     if (!lb.top.length) return txtTh(this, x + w / 2, y + 110, 'ยังไม่มีใครบันทึกคะแนน', 15, '#8892c8');

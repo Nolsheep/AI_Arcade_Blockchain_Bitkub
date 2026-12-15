@@ -126,7 +126,7 @@ export class Result extends Phaser.Scene {
     if (!this.scene.isActive()) return;
     const { x, y, w } = this.panel, rows = lb.top.slice(0, 5), objs = [];
     objs.push(this.add.graphics().fillStyle(0x000000, .65).fillRoundedRect(x, y, w, 152, 10).lineStyle(2, 0xffd23f, .7).strokeRoundedRect(x, y, w, 152, 10));
-    objs.push(txtPx(this, x + w / 2, y + 16, '🏆 SCOREBOARD', 10, '#ffd23f'));
+    objs.push(txtPx(this, x + w / 2, y + 16, '🏆 RANKING', 10, '#ffd23f'));
     rows.forEach((r, i) => {
       const yy = y + 40 + i * 20, mine = r.player.trim().toLowerCase() === name.trim().toLowerCase(), col = mine ? '#ffd23f' : r.won ? '#5fff9a' : '#cfd4ff';
       objs.push(txtPx(this, x + 10, yy, String(i + 1), 8, '#ffd23f').setOrigin(0, .5));
