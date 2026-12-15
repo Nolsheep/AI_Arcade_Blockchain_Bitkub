@@ -1,41 +1,25 @@
-# Boss Mind — บทเดโม 3 นาที (AI Arcade · KUB Chain · 15 ธ.ค. 2026)
+# Boss Mind — video script (3 min) and pitch (AI Arcade · KUB Chain)
 
-> ทุกข้อด้านล่างเขียนตามสิ่งที่เกม "ทำได้จริงตอนนี้" ข้อที่ยังเป็นแผนมีป้ายกำกับไว้ อย่าพูดเกินจริงบนเวที
+Open before recording: game (https://boss-mind.onrender.com, keep awake), KubScan tab on the contract, KUB Wallet with some KUB. Record a backup video first.
 
-## ก่อนขึ้นเวที (เช็คลิสต์)
-- [ ] เสียบปลั๊ก ปิดโปรแกรมอื่น เปิดเกมด้วย `cd ~/Desktop/gamehack/phaser-boss && ./demo.sh` (โหมด build ลื่นกว่า `npm run dev`) → http://localhost:8002
-- [ ] คลิกหน้าจอ 1 ครั้งให้เสียงเริ่มทำงาน (เบราว์เซอร์ล็อกเสียงจนกว่าจะคลิก)
-- [ ] **ซ้อม 1 แมตช์ด้วยชื่อเดียวกับที่จะใช้บนเวที** เพื่อให้บอส "จำ" ท่าโปรดของคุณไว้ ตอนเดโมบอสจะทักว่ากลับมาอีกแล้ว
-- [ ] อยากเริ่มบอส LV.0 สะอาดๆ: `node scripts/reset-demo.js --yes` (สำรองข้อมูลเดิมให้ก่อนเสมอ) *ทำก่อนซ้อม ไม่ใช่หลังซ้อม*
-- [ ] ถ้า KUB เชื่อมแล้ว: เปิดแท็บ explorer ค้างไว้ที่สัญญา
-- [ ] อัดวิดีโอสำรอง 90 วินาทีไว้ (เผื่อเครื่อง/เน็ตมีปัญหา)
-
-## จังหวะ 3 นาที
-| เวลา | ทำอะไร | พูดอะไร |
+## Video (≈3:00)
+| Time | Show | Say |
 |---|---|---|
-| 0:00–0:20 | หน้าเมนู ชี้ **หลอด BOSS LV/EXP** และสกอร์บอร์ด | "บอสตัวนี้จำท่าของผู้ท้าชิง **ทุกคน** ยิ่งมีคนเล่น มันยิ่งเก่ง ดูหลอดนี้ ทุกท่าที่เรียนรู้ได้ 1 EXP" |
-| 0:20–0:45 | เลือกตัวละคร ลากหมุน 360° ตั้งชื่อ | "ใส่ชื่อ เพราะบอสจะจำนิสัยเราข้ามแมตช์" |
-| 0:45–1:50 | ต่อสู้: **ใช้หมัดซ้ำๆ 4-5 ยก** จนบอสประกาศ "BOSS LEARNED!" แล้วสลับท่าให้ได้ OUTSMARTED | "ผมเล่นท่าเดิมซ้ำ บอสจับนิสัยได้ ประกาศแล้วบล็อกจริง ดูบรรทัดล่างมันบอกเหตุผลว่าอ่านจากอะไร ไม่ใช่กล่องดำ" |
-| 1:50–2:20 | หน้าผลลัพธ์: EXP ที่บอสได้ ป้ายเลเวลอัป (ถ้ามี) อันดับ | "ผมแพ้/ชนะ แต่บอสได้เรียนรู้เพิ่ม และคนต่อไปจะเจอบอสที่รู้จักผมแล้ว" |
-| 2:20–3:00 | ลิงก์ explorer / อธิบายเชน (ดูหัวข้อถัดไป) | ดูหัวข้อ "เรื่องเชน" |
+| 0:00–0:15 | Menu | "Boss Mind: a boss that reads your mind and learns from every player. Beat it, win a card, keep it on KUB Chain." |
+| 0:15–0:45 | Pick fighter, fight 2–3 rounds | "No login, no wallet. Four moves, five seconds. The boss predicts you — see its guess and why." |
+| 0:45–1:15 | Win, result screen | "Every result is written to KUB Mainnet. The boss level and everything it learned is on-chain, so it's one shared, verifiable boss." |
+| 1:15–1:50 | Card popup | "My prize is a move card, drawn by the blockhash of the next block — neither server nor player can pick it. It changes gameplay: this one heals me." |
+| 1:50–2:25 | Connect wallet → mint | "Only now I connect KUB Wallet and mint it as an NFT. One tap. Here it is on KubScan." Open the tx. |
+| 2:25–2:45 | USDT payout tx | "Minting also pays a 0.01 USDT reward from an on-chain pool — the server checks I really own the NFT." |
+| 2:45–3:00 | Next fight with the card | "Equip it next fight. Built with Claude Code: game, boss AI, contracts, deploy." |
 
-## เรื่องเชน (พูดให้ตรงกับสถานะจริง)
-- **ถ้ามีธุรกรรมจริง:** กดลิงก์ในหน้าผลลัพธ์เปิด explorer โชว์ธุรกรรมที่เพิ่งเกิด "ผลแมตช์นี้ถูกบันทึกบน KUB ฟรี ผู้เล่นไม่ต้องมีกระเป๋าหรือจ่ายอะไร ระบบส่งธุรกรรมแทน ผู้ชนะรับ badge Boss Slayer แบบโอนไม่ได้ ไม่มีมูลค่า"
-- **ถ้ายังไม่มี (โหมดทดสอบ):** พูดตรงๆ "ตอนนี้บันทึกผลในเครื่อง ส่วนเชนเขียนสัญญาและทดสอบคอมไพล์แล้ว เหลือขั้นดีพลอยบน testnet" ห้ามบอกว่าอยู่บนเชนแล้ว
-- **ทำไมต้องเชน (คำตอบสั้น):** เพื่อให้ผลและสถานะบอส "ตรวจสอบย้อนหลังได้ว่าไม่ถูกแก้" และให้ badge เป็นหลักฐานที่ผู้เล่นถือเอง ไม่ต้องเชื่อเซิร์ฟเวอร์ของเรา
-- **จุดอ่อนที่ควรรู้ (ถ้ากรรมการถาม ตอบตรงๆ):** สถิติที่บอสเรียนจริงยังเก็บบนเซิร์ฟเวอร์ ส่วนเชนเก็บผลสรุปและ digest ของแต่ละแมตช์ (ตรวจกับ `data/results.jsonl` ได้) การย้ายสถิติทั้งหมดขึ้นเชนเป็นขั้นต่อไป
+## Pitch (≈1 min, order from the brief)
+1. **Hook:** A fighting game where the boss learns from every player — and your prize is an NFT move card.
+2. **Live demo:** Play one round, win, show the card.
+3. **On-chain:** Contract `0x4a007f11dadC8170219b6a6D99aC6b69F8d75687` (verified). Match results and boss state on-chain; card from blockhash; ERC-721 mint; USDT reward pool `0xedCB5e7f14b3aa1D0267Faaad26BA773DC06dcE3`.
+4. **Built with AI:** Claude Code wrote the game, the 10-expert boss AI, the contracts, the relayer and the deployment.
+5. **Bonus:** USDT reward is live. Solana not built.
+6. **Next:** More cards, boss tournaments, a shared prize pool funded by players.
 
-## ถามตอบที่น่าจะเจอ
-- **AI ฉลาดจริงไหม ทำไมไม่ใช้ LLM?** สมองบอสเป็นผู้เชี่ยวชาญ 10 ตัว (ท่าชอบ ลำดับ 1-3 ท่า แพทเทิร์นซ้ำ นิสัยหลังชนะ/แพ้ การสวนท่าบอส สถิติรวม ประวัติข้ามแมตช์) เรียนรู้ระหว่างแมตช์ อธิบายเหตุผลได้ ทำงานในเกมเลย ไม่พึ่งเน็ต/API ภายนอก ตอบสนองทันที *วัดกับผู้เล่นจำลอง* ได้ผลดีกว่าเวอร์ชันแรกในหลายสไตล์ แต่ยังไม่มีข้อมูลผู้เล่นจริงจำนวนมาก
-- **ผู้เล่นสุ่มชนะได้ไหม?** ได้ บอส LV ต่ำตั้งใจให้ชนะง่าย แล้วยากขึ้นตาม LV ที่มาจากสิ่งที่เรียนรู้จริง
-- **ตรงกติกางานไหม?** ไม่มีการจ่ายเงิน/KUB ในเกม ไม่มี gacha/พนัน เชนใช้บันทึกผลและ badge ฟรีที่ไม่มีมูลค่า
-- **ขยายอย่างไร?** ตอนนี้เซิร์ฟเวอร์ Node เดียว เก็บไฟล์ JSON; ขั้นต่อไปย้ายสถิติไปฐานข้อมูลและขึ้น Tencent Cloud (**แผน ยังไม่ได้ทำ**) เสียงบอสด้วย ElevenLabs (**แผน ยังไม่ได้ทำ**)
-
-## ถ้าอะไรพัง
-| อาการ | ทางแก้ |
-|---|---|
-| หน้าเว็บเปิดไม่ติด | รัน `./demo.sh` ใหม่ |
-| 3D กระตุก | รอ 3-5 วินาที เกมลดคุณภาพภาพเองอัตโนมัติ; ปิดแท็บ/โปรแกรมอื่น |
-| ไม่มีเสียง | คลิกหน้าจอ 1 ครั้ง; เช็คปุ่มลำโพงมุมขวาบน |
-| เขียนเชนไม่สำเร็จ | เกมยังเล่นต่อได้ หน้าผลลัพธ์จะแจ้งสาเหตุ ให้เปลี่ยนไปเปิดวิดีโอสำรอง |
-| เครื่องรีสตาร์ท | `cd ~/Desktop/gamehack/phaser-boss && ./demo.sh` |
+## If something fails
+Network down → backup video. Card slow (15–25 s) → say "waiting for blocks on KUB Mainnet". Wallet fails → show the earlier mint tx on KubScan.
