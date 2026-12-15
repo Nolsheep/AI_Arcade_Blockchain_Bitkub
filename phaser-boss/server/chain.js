@@ -87,6 +87,7 @@ export function createChain(ENV) {
       });
     },
 
+    async isWin(digest) { try { return enabled && await contract.matchWon(digest); } catch { return false; } },
     bountyPool: pool ? poolAddr : '',
     /** รางวัล USDT: ผู้เล่นต้องเป็นเจ้าของ NFT การ์ดของแมตช์นั้นจริง (ตรวจบนเชน) แมตช์ละครั้ง */
     claimBounty(tokenId, digest, to) {

@@ -129,6 +129,8 @@ async function card(digest) {
   digest = String(digest || '');
   let rec = null;
   try { rec = fs.readFileSync(RESULTS_PATH, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).find(r => r.digest === digest); } catch { /* ไม่มีไฟล์ */ }
+  // เซิร์ฟเวอร์รีสตาร์ตแล้วไฟล์ผลหาย (โฮสต์ฟรีไม่มีดิสก์ถาวร) → ถามเชนแทน: แมตช์ที่ชนะถูกบันทึกบนสัญญาแล้ว
+  if (!rec && await chain.isWin(digest)) rec = { won: true, digest };
   if (!rec) return { ok: false, reason: 'ไม่พบแมตช์นี้' };
   if (!rec.won) return { ok: false, reason: 'การ์ดสำหรับผู้ที่ชนะบอสเท่านั้น' };
   const r = await chain.card(digest);
