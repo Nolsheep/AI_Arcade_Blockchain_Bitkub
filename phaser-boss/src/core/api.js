@@ -1,6 +1,8 @@
 // ไคลเอนต์เรียกเซิร์ฟเวอร์ (สถิติ / คำยั่ว / ส่งผล) — ทุกอย่างล้มเหลวได้โดยเกมไม่พัง
 // VITE_API_BASE: ถ้าหน้าเกมอยู่ Vercel และ API อยู่ Render ใส่ URL ของ API (ไม่มี / ท้าย) ตอน build; ว่าง = โดเมนเดียวกัน
-const BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '');
+// ไม่ได้ตั้งค่า: หน้าเกมบน *.vercel.app เรียก API ที่ Render อัตโนมัติ (CORS เปิดไว้แล้ว) ที่อื่นใช้โดเมนเดียวกัน
+const DEFAULT_API = typeof location !== 'undefined' && /\.vercel\.app$/.test(location.hostname) ? 'https://boss-mind.onrender.com' : '';
+const BASE = (import.meta.env.VITE_API_BASE || DEFAULT_API).replace(/\/$/, '');
 const j = async (path, body, ms = 15000) => {
   const url = BASE + path;
   const ctl = new AbortController();
