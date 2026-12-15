@@ -23,5 +23,5 @@ export const api = {
   tx: hash => j('/api/tx?hash=' + encodeURIComponent(hash)).catch(() => ({ status: 'unknown' })),
   bounty: (tokenId, digest, address) => j('/api/bounty', { tokenId, digest, address }, 60000).catch(() => ({ ok: false, reason: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้' })),
   card: digest => j('/api/card?digest=' + encodeURIComponent(digest), undefined, 90000).catch(() => ({ ok: false, reason: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้' })),
-  result: payload => j('/api/result', payload).catch(() => null),
+  result: payload => j('/api/result', payload, 40000).catch(() => null),
 };

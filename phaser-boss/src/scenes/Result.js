@@ -66,6 +66,7 @@ export class Result extends Phaser.Scene {
     const rec = chain.recordResult({ player: me.name, won, score, rounds, digest: res?.digest }, res?.chain);
     this.showChain(rec);
     if (won && res?.digest) this.showCardPanel(res.digest);
+    else if (won) this.chainTxt.setText('⚠ เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ผลไม่ถูกบันทึก/ไม่ได้การ์ด — ลองเล่นใหม่').setColor('#ff9a9a');
   }
 
   async showChain(rec) {
